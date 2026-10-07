@@ -25,3 +25,4 @@ icingaweb2_module_packages:
   totp: icinga-totp-web
   jira: icinga-jira
   fileshipper: icinga-fileshipper-web
+  map: icingaweb2-module-map
