@@ -4,6 +4,47 @@ Icinga.Icinga Release Notes
 
 .. contents:: Topics
 
+v0.5.0
+======
+
+Release Summary
+---------------
+
+This release includes improvements to the Icinga 2 setup as well as some minor features and fixes.
+
+Minor Changes
+-------------
+
+- :code:`icingaweb2` - Add support for globally configuring the default theme mode, and globally disabling the theme mode selection for users. Thanks @kamois
+- Add missing attributes :code:`flush_interval`, :code:`flush_threshold` and :code:`disconnect_timeout` to the :code:`OTLPMetricsWriter` module.
+- Add missing option :code:`certificate_files` of the Icinga Web module x509 to argument specs.
+- Add module `Fileshipper <https://github.com/Icinga/icingaweb2-module-fileshipper/>`__ to Icinga Web.
+- Add new module :code:`netways.icinga.icinga2_api` to handle setting up the node as a master / agent instance. The module handles the constant :code:`NodeName` as well as writing :code:`zones.conf`, and makes certificate requests to the parent node (if :code:`mode=agent`).
+- Add the `Jira <https://github.com/Icinga/icingaweb2-module-jira>`__ module as available module to the :code:`icingaweb2` role. Thanks @rradchenk0
+- Add the `ServiceNow Import <https://github.com/NETWAYS/icingaweb2-module-servicenow-import>`__ module as available module to the :code:`icingaweb2` role. It relies on the `NETWAYS Extras Repository <https://packages.netways.de/extras/>`__ being enabled. Thanks @rradchenk0
+- Update :code:`netways.icinga.icinga2_object` action plugin to call modules by FQCN.
+  In some cases, the appropriate modules were not found using their short name. Such cases should now be taken care of. Thanks @dmbuck32
+
+Deprecated Features
+-------------------
+
+- The use of :code:`ca_host_port` inside the Icinga 2 API feature is deprecated. Use :code:`parent_port` instead.
+- The use of :code:`ca_host` inside the Icinga 2 API feature is deprecated. Use :code:`parent_host` instead.
+- The use of :code:`ticket_salt` inside the Icinga 2 API feature is deprecated.
+  Use :code:`ticket` instead.
+  Such a ticket can be created from the actual secret :code:`TicketSalt` passing it to the :code:`netways.icinga.icinga2_ticket` filter.
+  Example: :code:`ticket: "{{ <common_name> | netways.icinga.icinga2_ticket(ticketsalt='<secret_ticket_salt>') }}"`.
+
+Bugfixes
+--------
+
+- The SQL query that determines whether the x509 module's database schema should be applied has used an asterisk (:code:`*`) in its :code:`SELECT` statement. This can lead to binary data being printed which can cause a failure in the Ansible task. The query now only selects the :code:`id` field which is an integer and thus avoids the problem.
+
+New Modules
+-----------
+
+- netways.icinga.icinga2_api - Handles Icinga 2 API setup.
+
 v0.4.11
 =======
 
