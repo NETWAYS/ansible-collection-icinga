@@ -1,3 +1,0 @@
----
-minor_changes:
-  - Add the `Jira <https://github.com/Icinga/icingaweb2-module-jira>`__ module as available module to the `icingaweb2` role.
