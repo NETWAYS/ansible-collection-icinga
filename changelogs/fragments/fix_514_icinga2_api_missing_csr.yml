@@ -1,0 +1,4 @@
+bugfixes:
+  - The module :code:`netways.icinga.icinga2_api` created a new private key and certificate if the :code:`.csr` file was missing, even if key and certificate were present.
+    This replaced the key and certificate of agents and satellites whose certificate was requested by a collection version before 0.5.0.
+    The CSR is now only required if :code:`mode=master` still has to sign the host's certificate.
