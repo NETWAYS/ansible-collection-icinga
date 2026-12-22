@@ -618,7 +618,7 @@ def agent_setup(module, cn, host, port, ticket, fingerprint, ignore_fingerprint,
 
 def main():
     module = AnsibleModule(
-        supports_check_mode=True,
+        supports_check_mode=False,
         argument_spec=dict(
             state=dict(default='present', choices=['present', 'absent'], type='str'),
             mode=dict(default='agent', choices=['agent', 'satellite', 'master', 'config'], type='str'),
