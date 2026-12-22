@@ -1,0 +1,3 @@
+bugfixes:
+  - The module :code:`netways.icinga.icinga2_api` declared check mode support but made all of its changes in check mode as well.
+    It no longer declares check mode support, so the task is skipped in check mode.
