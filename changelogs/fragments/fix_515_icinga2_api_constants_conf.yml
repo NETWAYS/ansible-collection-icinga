@@ -1,0 +1,3 @@
+bugfixes:
+  - The module :code:`netways.icinga.icinga2_api` wrote :code:`constants.conf` on every run. It now only writes the file if the content changes.
+  - The module :code:`netways.icinga.icinga2_api` did not report a change when it added a missing :code:`NodeName` constant.

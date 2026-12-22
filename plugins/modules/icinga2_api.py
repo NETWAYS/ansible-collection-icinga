@@ -359,10 +359,11 @@ def configure(module, cn, zones, enable_feature, sysconf_directory):
 
     if not any(re.search(pattern, line) for line in lines):
         new_lines.append(target + '\n')
-        changed = True
+        ret['changed'] = True
 
-    with open(os.path.join(sysconf_directory, 'constants.conf'), 'w') as constants:
-        constants.writelines(new_lines)
+    if new_lines != lines:
+        with open(os.path.join(sysconf_directory, 'constants.conf'), 'w') as constants:
+            constants.writelines(new_lines)
 
 
     ### Define zones.conf
