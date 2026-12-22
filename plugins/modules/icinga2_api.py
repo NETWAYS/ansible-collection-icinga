@@ -699,7 +699,16 @@ def main():
         ret['changed'] = True
 
     ### Create private key and certificate
-    if force_new_cert or any(not os.path.isfile(os.path.join(certs_directory, file)) for file in [cn + '.key', cn + '.crt', cn + '.csr']):
+    # The CSR is only needed if the master still has to sign its own certificate
+    cert_files = [cn + '.key', cn + '.crt']
+    if mode == 'master' and (
+        force_new_ca
+        or not os.path.isfile(os.path.join(ca_directory, 'ca.key'))
+        or not verify_cert(module, os.path.join(ca_directory, 'ca.crt'), os.path.join(certs_directory, cn + '.crt'))
+    ):
+        cert_files.append(cn + '.csr')
+
+    if force_new_cert or any(not os.path.isfile(os.path.join(certs_directory, file)) for file in cert_files):
         cmd = [
             'icinga2',
             'pki',
