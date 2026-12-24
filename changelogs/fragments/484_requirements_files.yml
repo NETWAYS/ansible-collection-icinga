@@ -1,0 +1,3 @@
+---
+minor_changes:
+  - Add ``requirements.yml``, ``requirements.txt``, and ``bindep.txt`` for Ansible Execution Environments and dependency management.

@@ -1,0 +1,4 @@
+# System package dependencies for the Ansible control node / Execution Environment
+git [platform:rpm platform:dpkg]
+openssh-clients [platform:rpm]
+openssh-client [platform:dpkg]

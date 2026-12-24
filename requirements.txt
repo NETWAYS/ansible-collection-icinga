@@ -1,0 +1,2 @@
+# Python dependencies required on the Ansible control node
+requests
