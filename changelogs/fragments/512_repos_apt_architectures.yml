@@ -1,0 +1,3 @@
+---
+minor_changes:
+  - repos - Add ``icinga_repo_apt_architectures`` and ``netways_repo_apt_architectures`` to optionally restrict Debian/Ubuntu APT repositories to specific architectures.
