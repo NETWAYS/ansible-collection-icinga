@@ -110,6 +110,12 @@ argument_specs:
           - File path where the Icinga keyring should be deployed.
         type: str
         default: /etc/apt/keyrings/icinga-archive-keyring.asc
+      icinga_repo_apt_architectures:
+        description:
+          - List of architectures to restrict the Icinga APT repository to (e.g. C(amd64)).
+        type: list
+        elements: str
+        default: []
       icinga_repo_stable:
         description:
           - Whether to activate the stable repository.
@@ -202,6 +208,12 @@ argument_specs:
           - File path where the NETWAYS keyring should be deployed.
         type: str
         default: /etc/apt/keyrings/netways.asc
+      netways_repo_apt_architectures:
+        description:
+          - List of architectures to restrict the NETWAYS APT repositories to (e.g. C(amd64)).
+        type: list
+        elements: str
+        default: []
       netways_repo_extras_apt_url:
         description:
           - The base URL of the NETWAYS Extras repository for Debian-like distributions.

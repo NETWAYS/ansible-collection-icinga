@@ -27,6 +27,15 @@ icinga_repo_subscription_username: "Your username"
 icinga_repo_subscription_password: "Your password"
 ```
 
+To restrict APT repositories to specific architectures (Debian/Ubuntu):
+
+```yaml
+icinga_repo_apt_architectures:
+  - amd64
+netways_repo_apt_architectures:
+  - amd64
+```
+
 # NETWAYS Repositories
 
 In addition to the Icinga 2 related repositories NETWAYS repositories are also managed by this role.
